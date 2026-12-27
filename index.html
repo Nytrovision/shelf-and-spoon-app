@@ -2,203 +2,1483 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Shelf &amp; Spoon — Holistic Remedies, Protocols &amp; the Healing Kitchen</title>
-<meta name="description" content="Shelf & Spoon: 150 holistic remedies, 150 protocols with weekly plans, and a 600-item Healing Kitchen glossary. Rooted in African, Chinese, and Indian herbal traditions. Coming soon.">
+<meta name="description" content="Shelf & Spoon test version: 150 holistic remedies, 150 protocols with weekly plans, and a 600-item Healing Kitchen glossary. Rooted in African, Chinese, and Indian herbal traditions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg:#ede4cc; --card:#F7F2E7; --card2:#fffdf4; --ink:#22301f; --muted:#5f7059;
+  --green:#1d4030; --green2:#26523c; --green-soft:#e3ead9; --gold:#a87c24; --gold-bright:#d9b45c;
+  --border:rgba(29,64,48,.16); --danger:#9c3b2e; --danger-bg:#f7e8e2; --warn-bg:#f6ecd4;
+  --shadow:0 2px 14px rgba(29,64,48,.10); --radius:16px;
+  --topbar-pad:calc(env(safe-area-inset-top, 0px) + 1.1rem);
+}
+@media (prefers-color-scheme: dark){
   :root{
-    --green:#1d4030;
-    --green-deep:#14301f;
-    --cream:#F7F2E7;
-    --beige:#ede4cc;
-    --gold:#c9a24b;
-    --ink:#22301f;
+    --bg:#1d4030; --card:#26523c; --card2:#2c5a43; --ink:#F7F2E7; --muted:#c4d4bb;
+    --green:#F7F2E7; --green2:#dfe9d2; --green-soft:#2c5a43; --gold:#d9b45c; --gold-bright:#e8c97a;
+    --border:rgba(247,242,231,.18); --danger:#f0b3a6; --danger-bg:#4a2c26; --warn-bg:#453d24;
+    --shadow:0 2px 14px rgba(0,0,0,.28);
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    background:var(--beige);
-    color:var(--ink);
-    line-height:1.6;
-  }
-  .hero{
-    background:linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);
-    color:var(--cream);
-    text-align:center;
-    padding:4.5rem 1.5rem 4rem;
-  }
-  .hero img.logo{
-    width:min(300px,70vw);
-    height:auto;
-    display:block;
-    margin:0 auto 1.75rem;
-  }
-  .hero h1{
-    font-family:'Noto Serif Display',Georgia,serif;
-    font-weight:600;
-    font-size:clamp(2.4rem,6vw,3.6rem);
-    letter-spacing:.01em;
-    line-height:1.1;
-  }
-  .hero .tagline{
-    font-family:'Noto Serif Display',Georgia,serif;
-    font-style:italic;
-    font-size:clamp(1.15rem,3vw,1.5rem);
-    color:var(--gold);
-    margin-top:.6rem;
-  }
-  .hero p.lede{
-    max-width:620px;
-    margin:1.6rem auto 0;
-    font-size:1.05rem;
-    color:rgba(247,242,231,.88);
-  }
-  .badge{
-    display:inline-block;
-    margin-top:2rem;
-    padding:.55rem 1.4rem;
-    border:1px solid var(--gold);
-    border-radius:999px;
-    color:var(--gold);
-    font-size:.85rem;
-    font-weight:600;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-  }
-  main{max-width:960px;margin:0 auto;padding:3.5rem 1.5rem 2rem}
-  .stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:1.25rem;
-    margin-bottom:3.5rem;
-  }
-  .stat{
-    background:var(--cream);
-    border-radius:16px;
-    padding:1.75rem 1.25rem;
-    text-align:center;
-    box-shadow:0 2px 14px rgba(29,64,48,.08);
-  }
-  .stat .num{
-    font-family:'Noto Serif Display',Georgia,serif;
-    font-size:2.6rem;
-    font-weight:700;
-    color:var(--green);
-    line-height:1;
-  }
-  .stat .label{
-    margin-top:.5rem;
-    font-size:.9rem;
-    font-weight:600;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:#5a6b52;
-  }
-  section{margin-bottom:3.5rem}
-  h2{
-    font-family:'Noto Serif Display',Georgia,serif;
-    font-weight:600;
-    font-size:1.9rem;
-    color:var(--green);
-    margin-bottom:1rem;
-  }
-  section p{max-width:720px;margin-bottom:1rem}
-  .features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:1.25rem;
-    margin-top:1.5rem;
-  }
-  .feature{
-    background:var(--cream);
-    border-radius:16px;
-    padding:1.5rem;
-    box-shadow:0 2px 14px rgba(29,64,48,.08);
-  }
-  .feature h3{
-    font-family:'Noto Serif Display',Georgia,serif;
-    font-size:1.2rem;
-    color:var(--green);
-    margin-bottom:.5rem;
-  }
-  .feature p{font-size:.95rem;margin:0}
-  .roots{
-    background:var(--green);
-    color:var(--cream);
-    border-radius:20px;
-    padding:2.5rem 2rem;
-    text-align:center;
-  }
-  .roots h2{color:var(--cream)}
-  .roots p{margin:0 auto;max-width:640px;color:rgba(247,242,231,.9)}
-  footer{
-    text-align:center;
-    padding:2rem 1.5rem 3rem;
-    font-size:.85rem;
-    color:#5a6b52;
-  }
-  footer .name{
-    font-family:'Noto Serif Display',Georgia,serif;
-    font-size:1.05rem;
-    color:var(--green);
-    margin-bottom:.5rem;
-  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55; min-height:100vh;
+}
+h1,h2,h3,.serif{font-family:'Noto Serif Display',Georgia,serif}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.1rem 3.5rem}
+.muted{color:var(--muted)} .small{font-size:.85rem} .center{text-align:center}
+
+/* ---------- splash ---------- */
+#splash{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 0%, #26523c 0%, #1d4030 55%, #122a1f 100%);
+  transition:opacity .7s ease;
+}
+#splash.gone{opacity:0;pointer-events:none}
+#splash img{width:min(280px,68vw);opacity:0;transform:scale(1.06);animation:splashIn 1.5s ease forwards}
+#splash .splash-word{margin-top:1.2rem;color:#F7F2E7;font-family:'Noto Serif Display',Georgia,serif;
+  font-size:1.9rem;font-weight:600;opacity:0;animation:splashIn 1.5s .25s ease forwards}
+#splash .splash-tag{color:#d9b45c;font-style:italic;font-family:'Noto Serif Display',Georgia,serif;
+  opacity:0;animation:splashIn 1.5s .45s ease forwards}
+@keyframes splashIn{to{opacity:1;transform:scale(1)}}
+
+/* ---------- test pill / toast / modal ---------- */
+#test-pill{position:fixed;right:.7rem;bottom:.7rem;z-index:90;background:rgba(29,64,48,.82);color:#F7F2E7;
+  font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:.3rem .65rem;border-radius:999px;pointer-events:none;backdrop-filter:blur(4px)}
+#toast{position:fixed;left:50%;bottom:3.2rem;transform:translate(-50%,20px);z-index:150;
+  background:#1d4030;color:#F7F2E7;padding:.7rem 1.2rem;border-radius:999px;font-size:.92rem;font-weight:500;
+  box-shadow:0 8px 28px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s ease;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-back{position:fixed;inset:0;z-index:140;background:rgba(10,25,17,.55);display:flex;
+  align-items:center;justify-content:center;padding:1.1rem;backdrop-filter:blur(3px)}
+.modal{background:var(--card);color:var(--ink);border-radius:20px;max-width:480px;width:100%;
+  max-height:88vh;overflow:auto;padding:1.6rem;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.modal h3{font-size:1.35rem;margin-bottom:.5rem;color:var(--green)}
+.modal .modal-actions{display:flex;gap:.7rem;margin-top:1.4rem}
+.modal .modal-actions .btn{flex:1}
+
+/* ---------- buttons / chips / inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:999px;
+  padding:.85rem 1.6rem;font-size:1rem;font-weight:600;background:#1d4030;color:#F7F2E7;
+  box-shadow:0 4px 16px rgba(29,64,48,.28);transition:transform .15s ease,box-shadow .15s ease;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#c9a24b,#a87c24);color:#fff8e7}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.small-btn{padding:.55rem 1.1rem;font-size:.9rem}
+.chip{border:1.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:.45rem 1rem;font-size:.88rem;font-weight:500;white-space:nowrap;transition:all .15s ease}
+.chip.on{background:#1d4030;color:#F7F2E7;border-color:#1d4030}
+.chip-row{display:flex;gap:.5rem;overflow-x:auto;padding:.25rem .1rem .7rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chip-row::-webkit-scrollbar{display:none}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:.5rem}
+label.field{display:block;margin-bottom:1rem}
+label.field>span{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:.35rem;
+  letter-spacing:.03em}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=tel],select,textarea{
+  width:100%;padding:.8rem 1rem;border:1.5px solid var(--border);border-radius:12px;background:var(--card2);
+  color:var(--ink);font-size:1rem;font-family:inherit;outline:none;transition:border-color .15s ease}
+input:focus,select:focus,textarea:focus{border-color:#26523c}
+textarea{resize:vertical;min-height:76px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.search-box{position:relative;margin-bottom:.9rem}
+.search-box svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);opacity:.55}
+.search-box input{padding-left:2.9rem;border-radius:999px}
+
+/* ---------- top bar / back bar ---------- */
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:var(--topbar-pad) 0 .4rem}
+.topbar .date{font-size:.88rem;color:var(--muted);font-weight:500}
+.topbar .brand img{width:148px;display:block}
+.topbar .profile-slot{justify-self:end}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-bright);
+  background:#26523c;color:#F7F2E7;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif Display',Georgia,serif;font-weight:700;font-size:1.1rem;overflow:hidden;padding:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.backbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:var(--topbar-pad) 0 .7rem;background:linear-gradient(180deg,var(--bg) 78%,transparent)}
+.back-btn{display:inline-flex;align-items:center;gap:.35rem;background:var(--card);border:1px solid var(--border);
+  color:var(--green);font-weight:600;font-size:.95rem;padding:.5rem 1rem .5rem .7rem;border-radius:999px;box-shadow:var(--shadow)}
+.heart-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--muted)}
+.heart-btn.on{color:#c0392b}
+.heart-btn.on svg{fill:#c0392b}
+
+/* ---------- home ---------- */
+.hero-line{font-family:'Noto Serif Display',Georgia,serif;font-style:italic;color:var(--gold);
+  font-size:1.15rem;margin:.2rem 0 1.2rem}
+.greeting{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:600;color:var(--green);line-height:1.15}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow)}
+.planner-today{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;cursor:pointer}
+.planner-today .grow{flex:1}
+.progress{height:10px;border-radius:999px;background:var(--green-soft);overflow:hidden;margin-top:.5rem}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#26523c,#c9a24b);border-radius:999px;transition:width .4s ease}
+.stat-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.6rem}
+.stat-tile{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.1rem .6rem;text-align:center;box-shadow:var(--shadow);cursor:pointer;color:var(--ink)}
+.stat-tile .num{font-family:'Noto Serif Display',Georgia,serif;font-size:1.9rem;font-weight:700;color:var(--green);line-height:1}
+.stat-tile .lbl{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+.section-title{font-size:1.45rem;font-weight:600;color:var(--green);margin:1.8rem 0 .9rem}
+.ofday{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media(max-width:620px){.ofday{grid-template-columns:1fr}}
+.ofday-card{border-radius:var(--radius);padding:1.25rem;color:#F7F2E7;cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);border:none;text-align:left;width:100%}
+.ofday-card .kicker{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e8c97a}
+.ofday-card h3{font-size:1.25rem;line-height:1.25;margin:.45rem 0 .4rem;color:#F7F2E7}
+.ofday-card p{font-size:.9rem;color:rgba(247,242,231,.88)}
+.collections{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.collection{border-radius:var(--radius);padding:1.1rem;color:#F7F2E7;cursor:pointer;border:none;text-align:left;
+  box-shadow:var(--shadow);min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;width:100%}
+.collection h3{font-size:1.08rem;line-height:1.25;color:#F7F2E7}
+.collection .count{font-size:.8rem;color:rgba(247,242,231,.85);margin-top:.25rem}
+.big-buttons{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.4rem}
+@media(max-width:620px){.big-buttons{grid-template-columns:1fr}}
+.big-btn{border:none;border-radius:20px;padding:1.5rem 1.3rem;text-align:left;color:#F7F2E7;cursor:pointer;
+  box-shadow:var(--shadow);position:relative;width:100%}
+.big-btn h3{font-size:1.4rem;color:#F7F2E7;line-height:1.2}
+.big-btn p{font-size:.9rem;color:rgba(247,242,231,.88);margin-top:.35rem}
+.big-btn .badge{position:absolute;top:1rem;right:1rem;background:#c0392b;color:#fff;font-size:.75rem;
+  font-weight:700;min-width:24px;height:24px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 .4rem}
+.saved-row{display:flex;align-items:center;justify-content:space-between;margin-top:1.2rem;cursor:pointer}
+.footer-links{text-align:center;margin-top:2.6rem;font-size:.95rem}
+.footer-links a{color:var(--green);font-weight:600;text-decoration:none;margin:0 .55rem;cursor:pointer}
+.disclaimer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:1.1rem;max-width:620px;margin-left:auto;margin-right:auto}
+
+/* ---------- lists ---------- */
+.page-title{font-size:clamp(1.9rem,5.5vw,2.5rem);font-weight:600;color:var(--green);line-height:1.12}
+.page-sub{color:var(--muted);margin:.45rem 0 1.3rem}
+.list{display:flex;flex-direction:column;gap:.75rem}
+.list-card{display:flex;gap:1rem;align-items:stretch;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.05rem 1.15rem;box-shadow:var(--shadow);cursor:pointer;text-align:left;
+  width:100%;color:var(--ink);content-visibility:auto}
+.list-card .bar{width:6px;border-radius:999px;flex:none}
+.list-card .cat{font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.list-card h3{font-size:1.13rem;line-height:1.3;color:var(--green);margin:.15rem 0 .25rem}
+.list-card p{font-size:.9rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.list-card .chev{align-self:center;color:var(--muted);flex:none}
+.letter-head{font-family:'Noto Serif Display',Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--gold);
+  margin:1.5rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--border)}
+.empty{text-align:center;padding:3rem 1.5rem;color:var(--muted)}
+.empty h3{color:var(--green);font-size:1.4rem;margin-bottom:.5rem}
+
+/* ---------- detail ---------- */
+.detail-hero{border-radius:22px;padding:2rem 1.6rem;color:#F7F2E7;box-shadow:var(--shadow);margin-bottom:1.4rem}
+.detail-hero .cat{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#e8c97a}
+.detail-hero h1{font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.15;margin:.5rem 0 .7rem;color:#F7F2E7}
+.detail-hero .support{font-size:1.02rem;color:rgba(247,242,231,.92);max-width:640px}
+.detail-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.35rem 1.45rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.detail-sec h2{font-size:1.3rem;color:var(--green);margin-bottom:.8rem}
+.detail-sec p{margin-bottom:.6rem}
+.ing-list{list-style:none}
+.ing-list li{padding:.5rem 0 .5rem 1.7rem;position:relative;border-bottom:1px dashed var(--border)}
+.ing-list li:last-child{border-bottom:none}
+.ing-list li::before{content:'';position:absolute;left:.15rem;top:1.02rem;width:8px;height:8px;border-radius:50%;background:var(--gold-bright)}
+.step-list{list-style:none;counter-reset:step}
+.step-list li{counter-increment:step;padding:.65rem 0 .65rem 3rem;position:relative;border-bottom:1px dashed var(--border)}
+.step-list li:last-child{border-bottom:none}
+.step-list li::before{content:counter(step);position:absolute;left:0;top:.55rem;width:2rem;height:2rem;border-radius:50%;
+  background:#1d4030;color:#F7F2E7;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.safety-box{background:var(--warn-bg);border:1.5px solid var(--gold-bright);border-radius:var(--radius);
+  padding:1.35rem 1.45rem;margin-bottom:1rem}
+.safety-box h2{font-size:1.3rem;color:var(--green);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.seek-box{background:var(--danger-bg);border:1.5px solid var(--danger);border-radius:var(--radius);
+  padding:1.35rem 1.45rem;margin-bottom:1rem}
+.seek-box h2{font-size:1.3rem;color:var(--danger);margin-bottom:.7rem}
+.support-note{background:var(--green-soft);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.2rem 1.4rem;margin-bottom:1rem}
+.detail-actions{display:flex;gap:.8rem;margin:1.3rem 0;flex-wrap:wrap}
+.detail-actions .btn{flex:1;min-width:200px}
+
+/* pyramid */
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:6px;margin:.4rem 0 1.2rem}
+.pyr-level{border-radius:12px;color:#F7F2E7;text-align:center;padding:.85rem 1rem;position:relative}
+.pyr-level .pl-label{font-family:'Noto Serif Display',Georgia,serif;font-weight:700;font-size:1.05rem}
+.pyr-level .pl-sub{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,242,231,.8)}
+.pyr-4{width:56%;background:#7d9b76}.pyr-3{width:71%;background:#4a7a5c}
+.pyr-2{width:86%;background:#2c5a43}.pyr-1{width:100%;background:#1d4030}
+@media(max-width:560px){.pyr-4{width:72%}.pyr-3{width:82%}.pyr-2{width:92%}}
+.start-badge{position:absolute;top:-11px;right:14px;background:#c9a24b;color:#2a1f05;font-size:.68rem;
+  font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:.22rem .6rem;border-radius:999px;
+  box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.pyr-texts{display:flex;flex-direction:column;gap:.9rem}
+.pyr-text h3{font-size:1.05rem;color:var(--green)}
+.pyr-text h3 span{color:var(--gold);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;margin-right:.5rem}
+.rhythm{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media(max-width:680px){.rhythm{grid-template-columns:1fr}}
+.rhythm-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:1.05rem}
+.rhythm-card h3{color:var(--gold);font-size:.8rem;font-family:'Inter',sans-serif;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;margin-bottom:.45rem}
+.rhythm-card p{font-size:.93rem;margin:0}
+table.weekly{width:100%;border-collapse:collapse}
+table.weekly td{padding:.65rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+table.weekly tr:last-child td{border-bottom:none}
+table.weekly td.day{font-weight:700;color:var(--green);width:64px;white-space:nowrap}
+table.weekly tr.today td{background:var(--green-soft)}
+table.weekly tr.today td.day{color:var(--gold)}
+.today-tag{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#c9a24b;
+  color:#2a1f05;border-radius:999px;padding:.12rem .5rem;margin-left:.45rem;vertical-align:middle}
+
+/* ---------- planner ---------- */
+.check-row{display:flex;gap:.9rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px dashed var(--border);cursor:pointer}
+.check-row:last-child{border-bottom:none}
+.check-box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--green);margin-top:.1rem;
+  display:flex;align-items:center;justify-content:center;color:#F7F2E7;transition:all .15s ease;background:transparent}
+.check-row.done .check-box{background:#1d4030}
+.check-row .when{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.check-row.done .what{color:var(--muted);text-decoration:line-through}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.cal-head h3{color:var(--green);font-size:1.2rem}
+.cal-nav{background:var(--card2);border:1px solid var(--border);width:38px;height:38px;border-radius:50%;
+  color:var(--green);font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-grid .dow{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:.3rem 0;text-transform:uppercase}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:12px;font-size:.92rem;position:relative}
+.cal-day.today{outline:2px solid var(--gold-bright);font-weight:700}
+.cal-day .mark{font-size:.72rem;line-height:1;color:#2c7a4b;font-weight:800}
+.cal-day .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-bright)}
+.cal-day.dim{opacity:.32}
+.legend{display:flex;gap:1.4rem;justify-content:center;margin-top:.9rem;font-size:.82rem;color:var(--muted)}
+.plan-row{display:flex;align-items:center;gap:1rem}
+.plan-row .grow{flex:1}
+.icon-btn{background:none;border:none;color:var(--muted);padding:.5rem;border-radius:50%;display:flex}
+.icon-btn:hover{color:var(--danger)}
+
+/* ---------- auth / plan ---------- */
+.auth-wrap{max-width:560px;margin:0 auto;padding:var(--topbar-pad) 1.1rem 3.5rem}
+.auth-logo{display:block;width:190px;margin:0 auto .6rem}
+.auth-title{text-align:center;font-size:2rem;color:var(--green);font-weight:600}
+.auth-sub{text-align:center;color:var(--muted);margin:.4rem 0 1.8rem}
+.auth-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:1.7rem;box-shadow:var(--shadow)}
+.photo-pick{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-bottom:1.4rem}
+.photo-circle{width:104px;height:104px;border-radius:50%;background:var(--green-soft);
+  border:2.5px dashed var(--gold-bright);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);overflow:hidden;padding:0}
+.photo-circle img{width:100%;height:100%;object-fit:cover}
+.photo-pick .hint{font-size:.82rem;color:var(--muted)}
+.auth-alt{text-align:center;margin-top:1.3rem;font-size:.95rem}
+.auth-alt a{color:var(--green);font-weight:600;text-decoration:none;cursor:pointer}
+.or-row{display:flex;align-items:center;gap:1rem;margin:1.4rem 0;color:var(--muted);font-size:.85rem}
+.or-row::before,.or-row::after{content:'';flex:1;height:1px;background:var(--border)}
+.small-print{font-size:.8rem;color:var(--muted);text-align:center;margin-top:1.4rem}
+.force-light{--bg:#ede4cc;--card:#F7F2E7;--card2:#fffdf4;--ink:#22301f;--muted:#5f7059;
+  --green:#1d4030;--green2:#26523c;--green-soft:#e3ead9;--gold:#a87c24;--gold-bright:#d9b45c;
+  --border:rgba(29,64,48,.16);background:#ede4cc;color:#22301f;min-height:100vh}
+.plan-banner{background:#1d4030;color:#F7F2E7;border-radius:14px;padding:.9rem 1.2rem;text-align:center;
+  font-weight:600;margin-bottom:1.4rem}
+.plan-cards{display:flex;flex-direction:column;gap:1rem}
+.plan-card{background:#F7F2E7;border:2px solid rgba(29,64,48,.16);border-radius:20px;padding:1.5rem;
+  box-shadow:0 2px 14px rgba(29,64,48,.10);position:relative;color:#22301f}
+.plan-card.featured{border-color:#c9a24b}
+.plan-card .plan-name{font-family:'Noto Serif Display',Georgia,serif;font-size:1.3rem;font-weight:700;color:#1d4030}
+.plan-card .price{font-family:'Noto Serif Display',Georgia,serif;font-size:2.3rem;font-weight:700;color:#1d4030;line-height:1.1}
+.plan-card .per{color:#5f7059;font-size:.92rem}
+.plan-card .save{display:inline-block;background:#e3ead9;color:#1d4030;font-weight:700;font-size:.8rem;
+  border-radius:999px;padding:.22rem .7rem;margin-top:.45rem}
+.plan-card .best-tag{position:absolute;top:-13px;right:18px;background:#c9a24b;color:#2a1f05;font-size:.7rem;
+  font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:.28rem .75rem;border-radius:999px}
+.feature-list{list-style:none;margin:1.2rem 0}
+.feature-list li{padding:.42rem 0 .42rem 2rem;position:relative}
+.feature-list li::before{content:'✓';position:absolute;left:.2rem;color:#2c7a4b;font-weight:800}
+
+/* ---------- profile / static ---------- */
+.profile-head{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:1.4rem}
+.profile-photo-wrap{position:relative}
+.profile-photo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--gold-bright);
+  background:#26523c;color:#F7F2E7;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif Display',Georgia,serif;font-size:2.6rem;font-weight:700;overflow:hidden}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.photo-plus{position:absolute;right:2px;bottom:2px;width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);
+  background:#c9a24b;color:#2a1f05;font-size:1.25rem;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.profile-head h1{font-size:1.9rem;color:var(--green);margin-top:.9rem}
+.field-row{display:flex;justify-content:space-between;gap:1.5rem;padding:.75rem 0;border-bottom:1px dashed var(--border)}
+.field-row:last-child{border-bottom:none}
+.field-row .k{color:var(--muted);font-weight:600;font-size:.9rem;flex:none}
+.field-row .v{text-align:right;word-break:break-word}
+.static-body p{margin-bottom:1rem}
+.static-body h2{color:var(--green);font-size:1.45rem;margin:1.7rem 0 .7rem}
+.static-body ul{margin:0 0 1rem 1.3rem}
+.static-body li{margin-bottom:.4rem}
+.about-logo{display:block;width:200px;margin:0 auto 1rem}
+.foryou-scroll{display:flex;gap:.8rem;overflow-x:auto;padding:.2rem .1rem .8rem;scrollbar-width:none}
+.foryou-scroll::-webkit-scrollbar{display:none}
+.foryou-card{flex:none;width:230px;border-radius:var(--radius);padding:1.15rem;color:#F7F2E7;cursor:pointer;
+  border:none;text-align:left;box-shadow:var(--shadow)}
+.foryou-card .kicker{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#e8c97a}
+.foryou-card h3{font-size:1.08rem;line-height:1.3;color:#F7F2E7;margin-top:.35rem}
 </style>
 </head>
 <body>
+<div id="splash">
+  <img src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon">
+  <div class="splash-word">Shelf &amp; Spoon</div>
+  <div class="splash-tag">From the shelf, to your day.</div>
+</div>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast" role="status"></div>
+<div id="test-pill">Test version</div>
+<script src="data.js"></script>
+<script>
+'use strict';
+/* ================= Shelf & Spoon — web test version ================= */
+const D = window.SS_DATA;
+const remedies = D.remedies, protocols = D.protocols, glossary = D.glossary;
+const remedyById = {}, protocolById = {}, glossaryById = {};
+remedies.forEach(r => remedyById[r.id] = r);
+protocols.forEach(p => protocolById[p.id] = p);
+glossary.forEach(g => glossaryById[g.id] = g);
+const app = document.getElementById('app');
 
-<header class="hero">
-  <img class="logo" src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon logo">
-  <h1>Shelf &amp; Spoon</h1>
-  <div class="tagline">From the shelf, to your day.</div>
-  <p class="lede">A holistic apothecary in your pocket — remedies, daily protocols, and a healing kitchen glossary, written in plain language with safety guidance on every page.</p>
-  <span class="badge">Coming soon</span>
-</header>
+/* ---------- storage ---------- */
+function load(key, fallback){
+  try{ const v = localStorage.getItem('ss_' + key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function save(key, val){
+  try{ localStorage.setItem('ss_' + key, JSON.stringify(val)); }catch(e){}
+}
+let account   = load('account', null);    // {email, passHash}
+let profile   = load('profile', null);    // {name,email,age,height,weight,city,zip,region,goals,interests,purposes,photo}
+let plan      = load('plan', null);       // 'monthly' | 'six' | 'annual'
+let guest     = load('guest', false);
+let favorites = load('favorites', {remedies:[], protocols:[], glossary:[]});
+let plans     = load('plans', []);        // [{pid, started, checks:{'YYYY-MM-DD':{morning,afternoon,evening}}}]
+function entered(){ return !!(account || guest); }
 
-<main>
-  <div class="stats">
-    <div class="stat"><div class="num">150</div><div class="label">Remedies</div></div>
-    <div class="stat"><div class="num">150</div><div class="label">Protocols</div></div>
-    <div class="stat"><div class="num">600</div><div class="label">Healing Kitchen entries</div></div>
-  </div>
+/* ---------- helpers ---------- */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function rich(s){ // escape, then **bold**
+  return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function supportLine(s){ return 'Traditionally used to support ' + s; }
+function todayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function dayIndex(){ return Math.floor(Date.now() / 86400000); }
+function hashPw(s){ let h = 5381; for(let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))>>>0; return 'h'+h; }
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function confirmModal(title, body, confirmLabel, onConfirm, danger){
+  const root = document.getElementById('modal-root');
+  root.innerHTML =
+    '<div class="modal-back"><div class="modal" role="dialog" aria-modal="true">' +
+    '<h3>' + esc(title) + '</h3><p class="muted">' + esc(body) + '</p>' +
+    '<div class="modal-actions">' +
+    '<button class="btn ghost" data-action="modal-cancel">Cancel</button>' +
+    '<button class="btn ' + (danger ? 'danger' : '') + '" data-action="modal-confirm">' + esc(confirmLabel) + '</button>' +
+    '</div></div></div>';
+  root.querySelector('[data-action="modal-confirm"]').onclick = () => { closeModal(); onConfirm(); };
+  root.querySelector('[data-action="modal-cancel"]').onclick = closeModal;
+  root.querySelector('.modal-back').addEventListener('click', e => {
+    if(e.target.classList.contains('modal-back')) closeModal();
+  });
+}
+function closeModal(){ document.getElementById('modal-root').innerHTML = ''; }
 
-  <section>
-    <h2>What's inside</h2>
-    <p>Every remedy and protocol is written originally, in our own words — what it's traditionally used to support, how to make it, how to use it, how to store it, and what to watch out for.</p>
-    <div class="features">
-      <div class="feature">
-        <h3>Remedies by shelf</h3>
-        <p>Teas, syrups, tinctures, salves, soaks, and more — organized by body system, from respiratory and digestive to skin and sleep.</p>
-      </div>
-      <div class="feature">
-        <h3>Protocols with weekly plans</h3>
-        <p>Each protocol comes with an impact pyramid and a Monday-to-Sunday plan, so the daily rhythm is already mapped out.</p>
-      </div>
-      <div class="feature">
-        <h3>The Healing Kitchen</h3>
-        <p>600 herbs, minerals, and pantry staples — what each one is good for and what it can be added to.</p>
-      </div>
-      <div class="feature">
-        <h3>Planner &amp; favorites</h3>
-        <p>Turn any protocol into a daily checklist, save what you want to try later, and get a remedy and protocol of the day.</p>
-      </div>
-    </div>
-  </section>
+/* ---------- category colors ---------- */
+const CAT_COLORS = {
+  'Respiratory':'#3d6b7a','Nervous':'#5b5f97','Digestive':'#8a6d3b','Immune':'#2c7a4b',
+  'Cardiovascular':'#9c3b2e','Circulatory':'#9c3b2e','Circulatory/Blood':'#9c3b2e',
+  'Endocrine':'#7a4a7e','Skin':'#b5654a','Musculoskeletal':'#6b7a3d','Skeletomuscular':'#6b7a3d',
+  'Musculoskeletal/Nervous':'#66703f','Personal Care':'#a87c24','Reproductive':'#96506b',
+  'Urinary':'#3d7a72','Auditory/Visual':'#4a6b8a','Blood/Iron/Energy':'#a03d3d',
+  'Liver/Kidney/Cleanse':'#4a7a3d','Autoimmune':'#5c6b8a','Traditional Chinese Medicine':'#8a4a3d',
+  'Ayurvedic':'#b07a2a','African Traditional':'#7a5a2e','General':'#26523c',
+  'General / Whole-Body Support':'#26523c','Digestive / Energy':'#8a6d3b','Other':'#5f7059'
+};
+function catColor(cat){ return CAT_COLORS[cat] || '#26523c'; }
+function heroGradient(cat){
+  return 'background:linear-gradient(135deg,' + catColor(cat) + ' 0%, #1d4030 130%)';
+}
 
-  <section class="roots">
-    <h2>Rooted traditions</h2>
-    <p>Shelf &amp; Spoon draws on African, Chinese, and Indian herbal traditions, alongside an alkaline, mineral-focused approach to food — established practices, not trends.</p>
-  </section>
-</main>
+/* ---------- collections & shortcuts ---------- */
+const COLLECTIONS = [
+  {name:'Winter Immune Support', color:'#2c5a43', cats:['Immune','Respiratory'], kws:['elderberry','viral','defense','immune']},
+  {name:'Spring Cleanse', color:'#4a7a3d', cats:['Liver/Kidney/Cleanse'], kws:['cleanse','detox','reset','flush','liver','kidney'], supportToo:true},
+  {name:'Calm & Sleep', color:'#454a7a', cats:['Nervous'], kws:['sleep','calm','unwind','dream','night','wind-down']},
+  {name:'Skin Care', color:'#96503a', cats:['Skin'], kws:['glow','complexion','skin']},
+  {name:'Digestive Comfort', color:'#7a5f2e', cats:['Digestive'], kws:['gut','bloat','colon','digest']},
+  {name:'Energy & Focus', color:'#8a3d2e', cats:['Blood/Iron/Energy'], kws:['energy','focus','iron','clarity','vitality']}
+];
+function inCollection(item, col){
+  if(col.cats.indexOf(item.category) !== -1) return true;
+  const hay = (col.supportToo ? item.title + ' ' + item.support : item.title).toLowerCase();
+  return col.kws.some(k => new RegExp('\\b' + k.replace('-','\\-')).test(hay));
+}
+function collectionItems(col){
+  return {
+    remedies: remedies.filter(r => inCollection(r, col)),
+    protocols: protocols.filter(p => inCollection(p, col))
+  };
+}
+const SHORTCUTS = [
+  ['Sleep & Calm','Nervous'],['Digestion','Digestive'],['Immune','Immune'],
+  ['Skin','Skin'],['Joints & Muscles','Musculoskeletal'],['Energy','Blood/Iron/Energy'],
+  ['Cough & Chest','Respiratory'],["Women's Wellness",'Reproductive'],['Heart','Cardiovascular']
+];
+const INTERESTS = ['Sleep & Calm','Digestion','Immune Support','Skin Care','Energy & Focus',
+  'Joint Comfort',"Women's Wellness","Men's Wellness",'Cleanse & Reset','Heart Health'];
+const INTEREST_CATS = {
+  'Sleep & Calm':['Nervous'],'Digestion':['Digestive'],'Immune Support':['Immune','Respiratory'],
+  'Skin Care':['Skin'],'Energy & Focus':['Blood/Iron/Energy','Endocrine'],
+  'Joint Comfort':['Musculoskeletal','Skeletomuscular'],
+  "Women's Wellness":['Reproductive'],"Men's Wellness":['Reproductive','Urinary'],
+  'Cleanse & Reset':['Liver/Kidney/Cleanse','Digestive'],'Heart Health':['Cardiovascular','Circulatory']
+};
+const PURPOSES = ['Daily routine','Learn herbs','Support my wellness','Family wellness','Just exploring'];
+const REGIONS = ['Northeast','Southeast','Midwest','South','Southwest','West','Pacific Northwest','Outside the US'];
+const PLANS = {
+  monthly:{name:'Monthly', price:'$3.99', per:'per month', note:'Billed monthly. Cancel anytime.'},
+  six:{name:'6 Months', price:'$19.99', per:'about $3.33/month', note:'Billed every 6 months.', save:'Saves $3.95 vs monthly'},
+  annual:{name:'Annual', price:'$34.99', per:'about $2.92/month', note:'Billed yearly.', save:'Saves $12.89 vs monthly', best:true}
+};
+const PLAN_FEATURES = [
+  'Full library — 150 holistic remedies',
+  '150 protocols with impact pyramids & weekly plans',
+  '600-item Healing Kitchen glossary',
+  'Holistic Planner with daily checklists & calendar',
+  'Favorites — save remedies, protocols & ingredients',
+  'Remedy & protocol of the day',
+  'Seasonal collections'
+];
 
-<footer>
-  <div class="name">Shelf &amp; Spoon</div>
-  <p>Coming soon to the App Store and Google Play.</p>
-  <p style="margin-top:.75rem">Educational content only. Nothing here is medical advice, and no remedy is presented as a cure. Always check with a clinician about your own health.</p>
-</footer>
+/* ---------- icons ---------- */
+const ICONS = {
+  back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  heart:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+  search:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+  chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+  shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg>',
+  trash:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6"/></svg>',
+  camera:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>'
+};
 
+/* ---------- shared components ---------- */
+function backBar(extra){
+  return '<div class="backbar"><button class="back-btn" data-action="back">' + ICONS.back + 'Back</button>' +
+    (extra || '<span></span>') + '</div>';
+}
+function isFav(kind, id){ return favorites[kind].indexOf(id) !== -1; }
+function heartBtn(kind, id){
+  return '<button class="heart-btn' + (isFav(kind, id) ? ' on' : '') + '" data-action="fav" data-kind="' +
+    kind + '" data-id="' + id + '" aria-label="Save for later" title="Save for later">' + ICONS.heart + '</button>';
+}
+function toggleFav(kind, id){
+  const list = favorites[kind], i = list.indexOf(id);
+  if(i === -1){ list.push(id); toast('Saved for later'); }
+  else { list.splice(i, 1); toast('Removed from saved'); }
+  save('favorites', favorites);
+}
+function listCard(item, kind){
+  return '<button class="list-card" data-action="open" data-kind="' + kind + '" data-id="' + item.id + '">' +
+    '<span class="bar" style="background:' + catColor(item.category) + '"></span>' +
+    '<span style="flex:1;min-width:0"><span class="cat">' + esc(item.category) + '</span>' +
+    '<h3>' + esc(item.title) + '</h3><p>' + esc(cap(supportLine(item.support))) + '</p></span>' +
+    '<span class="chev">' + ICONS.chev + '</span></button>';
+}
+function glossaryCard(g){
+  const first = g.rows.length ? g.rows[0][1] : '';
+  return '<button class="list-card" data-action="open" data-kind="glossary" data-id="' + g.id + '">' +
+    '<span class="bar" style="background:#a87c24"></span>' +
+    '<span style="flex:1;min-width:0"><h3>' + esc(g.name) + '</h3><p>' + esc(first) + '</p></span>' +
+    '<span class="chev">' + ICONS.chev + '</span></button>';
+}
+function disclaimer(){
+  return '<p class="disclaimer">Educational content only — not medical advice. Nothing here diagnoses, treats, ' +
+    'cures, or prevents any disease. Check with a clinician before starting, especially if pregnant, nursing, ' +
+    'under 18, on medication, or managing a health condition.</p>';
+}
+function footerLinks(){
+  return '<div class="footer-links">' +
+    '<a data-action="go" data-route="#/about">About</a>·' +
+    '<a data-action="go" data-route="#/privacy">Privacy Policy</a>·' +
+    '<a data-action="go" data-route="#/eula">EULA</a></div>' + disclaimer();
+}
+function avatarHtml(size){
+  if(profile && profile.photo) return '<img src="' + profile.photo + '" alt="Profile photo">';
+  const initial = profile && profile.name ? profile.name.trim().charAt(0).toUpperCase() : 'S';
+  return esc(initial);
+}
+function readPhoto(file, cb){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 256, scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------- router ---------- */
+let currentRoute = '';
+function go(route){ if(location.hash === route) render(); else location.hash = route; }
+function parseRoute(){
+  const h = (location.hash || '#/').replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  return {name: parts[0] || '', arg: parts[1] || ''};
+}
+const PUBLIC_ROUTES = ['signup','signin','forgot','about','privacy','eula','plan'];
+function render(){
+  const r = parseRoute();
+  currentRoute = r.name;
+  if(!entered() && PUBLIC_ROUTES.indexOf(r.name) === -1){
+    location.hash = '#/signup'; return;
+  }
+  if(account && !plan && r.name !== 'plan' && PUBLIC_ROUTES.indexOf(r.name) === -1){
+    location.hash = '#/plan'; return;
+  }
+  const views = {
+    '': viewHome, 'home': viewHome, 'signup': viewSignup, 'signin': viewSignin,
+    'forgot': viewForgot, 'plan': viewPlan, 'remedies': viewRemedies,
+    'remedy': () => viewRemedy(+r.arg), 'protocols': viewProtocols,
+    'protocol': () => viewProtocol(+r.arg), 'kitchen': viewKitchen,
+    'glossary': () => viewGlossary(+r.arg), 'planner': viewPlanner,
+    'favorites': viewFavorites, 'profile': viewProfile,
+    'collection': () => viewCollection(decodeURIComponent(r.arg)),
+    'about': viewAbout, 'privacy': viewPrivacy, 'eula': viewEula
+  };
+  (views[r.name] || viewHome)();
+  if(!preserveScroll) window.scrollTo(0, 0);
+  preserveScroll = false;
+}
+let preserveScroll = false;
+window.addEventListener('hashchange', render);
+
+/* ---------- global click handling ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const a = el.dataset.action;
+  if(a === 'go') go(el.dataset.route);
+  else if(a === 'back'){ if(history.length > 1) history.back(); else go('#/home'); }
+  else if(a === 'open') go('#/' + (el.dataset.kind === 'remedies' ? 'remedy' :
+    el.dataset.kind === 'protocols' ? 'protocol' : 'glossary') + '/' + el.dataset.id);
+  else if(a === 'fav'){
+    toggleFav(el.dataset.kind, +el.dataset.id);
+    el.classList.toggle('on', isFav(el.dataset.kind, +el.dataset.id));
+    if(currentRoute === 'favorites'){ preserveScroll = true; render(); }
+  }
+  else if(a === 'chip-toggle') el.classList.toggle('on');
+});
+
+/* ================= AUTH VIEWS ================= */
+let signupPhoto = null;
+function chipGroup(id, options, selected){
+  selected = selected || [];
+  return '<div class="chip-wrap" id="' + id + '">' + options.map(o =>
+    '<button type="button" class="chip' + (selected.indexOf(o) !== -1 ? ' on' : '') +
+    '" data-action="chip-toggle" data-value="' + esc(o) + '">' + esc(o) + '</button>').join('') + '</div>';
+}
+function chipValues(id){
+  return Array.from(document.querySelectorAll('#' + id + ' .chip.on')).map(c => c.dataset.value);
+}
+function profileFieldsHtml(p, prefix){
+  p = p || {};
+  return '' +
+  '<label class="field"><span>Full name</span><input type="text" id="' + prefix + '-name" value="' + esc(p.name || '') + '" autocomplete="name" placeholder="Your name"></label>' +
+  '<div class="form-grid">' +
+    '<label class="field"><span>Age</span><input type="number" id="' + prefix + '-age" value="' + esc(p.age || '') + '" min="18" max="120" placeholder="Age"></label>' +
+    '<label class="field"><span>Height</span><input type="text" id="' + prefix + '-height" value="' + esc(p.height || '') + '" placeholder="e.g. 5\'8&quot;"></label>' +
+    '<label class="field"><span>Weight</span><input type="text" id="' + prefix + '-weight" value="' + esc(p.weight || '') + '" placeholder="e.g. 160 lb"></label>' +
+    '<label class="field"><span>ZIP code</span><input type="text" id="' + prefix + '-zip" value="' + esc(p.zip || '') + '" inputmode="numeric" placeholder="ZIP"></label>' +
+  '</div>' +
+  '<div class="form-grid">' +
+    '<label class="field"><span>City</span><input type="text" id="' + prefix + '-city" value="' + esc(p.city || '') + '" placeholder="City"></label>' +
+    '<label class="field"><span>Region</span><select id="' + prefix + '-region">' +
+      '<option value="">Select region</option>' +
+      REGIONS.map(rg => '<option' + (p.region === rg ? ' selected' : '') + '>' + rg + '</option>').join('') +
+    '</select></label>' +
+  '</div>' +
+  '<label class="field"><span>Your goals</span><textarea id="' + prefix + '-goals" placeholder="What are you hoping Shelf &amp; Spoon helps with?">' + esc(p.goals || '') + '</textarea></label>' +
+  '<label class="field"><span>What interests you?</span></label>' + chipGroup(prefix + '-interests', INTERESTS, p.interests) +
+  '<label class="field" style="margin-top:1rem"><span>What brings you here?</span></label>' + chipGroup(prefix + '-purposes', PURPOSES, p.purposes);
+}
+function readProfileFields(prefix){
+  const v = id => (document.getElementById(prefix + '-' + id) || {}).value || '';
+  return {
+    name: v('name').trim(), age: v('age').trim(), height: v('height').trim(),
+    weight: v('weight').trim(), city: v('city').trim(), zip: v('zip').trim(),
+    region: v('region'), goals: v('goals').trim(),
+    interests: chipValues(prefix + '-interests'), purposes: chipValues(prefix + '-purposes')
+  };
+}
+
+function viewSignup(){
+  signupPhoto = null;
+  app.innerHTML =
+  '<div class="auth-wrap">' +
+    '<img class="auth-logo" src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon">' +
+    '<h1 class="auth-title">Welcome to Shelf &amp; Spoon</h1>' +
+    '<p class="auth-sub">150 remedies · 150 protocols · 600 Healing Kitchen entries.<br>From the shelf, to your day.</p>' +
+    '<div class="auth-card">' +
+      '<div class="photo-pick">' +
+        '<button type="button" class="photo-circle" id="su-photo-btn" aria-label="Add a profile photo">' + ICONS.camera + '</button>' +
+        '<span class="hint">Add a profile photo (optional)</span>' +
+        '<input type="file" id="su-photo" accept="image/*" hidden>' +
+      '</div>' +
+      profileFieldsHtml(null, 'su') +
+      '<label class="field" style="margin-top:1.2rem"><span>Email *</span><input type="email" id="su-email" autocomplete="email" placeholder="you@example.com"></label>' +
+      '<label class="field"><span>Password *</span><input type="password" id="su-password" autocomplete="new-password" placeholder="Choose a password"></label>' +
+      '<button class="btn block" id="su-create">Create account</button>' +
+      '<div class="or-row">or</div>' +
+      '<button class="btn gold block" id="su-guest">Try it now — no sign-up</button>' +
+      '<p class="auth-alt">Already have an account? <a data-action="go" data-route="#/signin">Sign in</a></p>' +
+    '</div>' +
+    '<p class="small-print">Test version — this is a preview build. No real account is created and nothing ' +
+    'leaves your browser; your details are stored only on this device. 18+ only. Educational content only, not medical advice.</p>' +
+    footerLinks() +
+  '</div>';
+  const fileInput = document.getElementById('su-photo');
+  document.getElementById('su-photo-btn').onclick = () => fileInput.click();
+  fileInput.onchange = () => readPhoto(fileInput.files[0], url => {
+    signupPhoto = url;
+    document.getElementById('su-photo-btn').innerHTML = '<img src="' + url + '" alt="Your photo">';
+  });
+  document.getElementById('su-create').onclick = () => {
+    const email = document.getElementById('su-email').value.trim();
+    const pw = document.getElementById('su-password').value;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('Please enter a valid email'); return; }
+    if(pw.length < 6){ toast('Password needs at least 6 characters'); return; }
+    account = {email: email, passHash: hashPw(pw)}; save('account', account);
+    guest = false; save('guest', false);
+    profile = readProfileFields('su');
+    profile.email = email; profile.photo = signupPhoto;
+    save('profile', profile);
+    toast('Welcome to Shelf & Spoon');
+    go('#/plan');
+  };
+  document.getElementById('su-guest').onclick = enterGuest;
+}
+function enterGuest(){
+  guest = true; save('guest', true);
+  if(!profile){ profile = {name:'', email:'', interests:[], purposes:[], photo:null}; save('profile', profile); }
+  toast('Welcome — exploring as a guest');
+  go('#/home');
+}
+function viewSignin(){
+  app.innerHTML =
+  '<div class="auth-wrap">' +
+    '<img class="auth-logo" src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon">' +
+    '<h1 class="auth-title">Welcome back</h1>' +
+    '<p class="auth-sub">Sign in to your Shelf &amp; Spoon account.</p>' +
+    '<div class="auth-card">' +
+      '<label class="field"><span>Email</span><input type="email" id="si-email" autocomplete="email" placeholder="you@example.com"></label>' +
+      '<label class="field"><span>Password</span><input type="password" id="si-password" autocomplete="current-password" placeholder="Your password"></label>' +
+      '<button class="btn block" id="si-go">Sign in</button>' +
+      '<p class="auth-alt"><a data-action="go" data-route="#/forgot">Forgot password?</a></p>' +
+      '<div class="or-row">or</div>' +
+      '<button class="btn gold block" id="si-guest">Try it now — no sign-up</button>' +
+      '<p class="auth-alt">New here? <a data-action="go" data-route="#/signup">Create an account</a></p>' +
+    '</div>' +
+    '<p class="small-print">Test version — accounts live only in this browser, on this device.</p>' +
+  '</div>';
+  document.getElementById('si-go').onclick = () => {
+    const email = document.getElementById('si-email').value.trim();
+    const pw = document.getElementById('si-password').value;
+    if(!account){ toast('No account on this device yet — create one first'); return; }
+    if(email.toLowerCase() !== account.email.toLowerCase() || hashPw(pw) !== account.passHash){
+      toast('Email or password does not match'); return;
+    }
+    guest = false; save('guest', false);
+    toast('Welcome back');
+    go(plan ? '#/home' : '#/plan');
+  };
+  document.getElementById('si-guest').onclick = enterGuest;
+}
+function viewForgot(){
+  app.innerHTML =
+  '<div class="auth-wrap">' +
+    '<img class="auth-logo" src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon">' +
+    '<h1 class="auth-title">Forgot password</h1>' +
+    '<p class="auth-sub">Enter your email and we will send a reset link.</p>' +
+    '<div class="auth-card" id="fg-card">' +
+      '<label class="field"><span>Email</span><input type="email" id="fg-email" autocomplete="email" placeholder="you@example.com"></label>' +
+      '<button class="btn block" id="fg-go">Send reset link</button>' +
+      '<p class="auth-alt"><a data-action="go" data-route="#/signin">Back to sign in</a></p>' +
+    '</div>' +
+    '<p class="small-print">Test version — no email is actually sent.</p>' +
+  '</div>';
+  document.getElementById('fg-go').onclick = () => {
+    const email = document.getElementById('fg-email').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('Please enter a valid email'); return; }
+    document.getElementById('fg-card').innerHTML =
+      '<div class="center" style="padding:1rem 0"><h2 class="serif" style="color:var(--green);font-size:1.6rem;margin-bottom:.6rem">Check your email</h2>' +
+      '<p class="muted">If an account exists for <strong>' + esc(email) + '</strong>, a password reset link is on its way.</p>' +
+      '<p class="auth-alt" style="margin-top:1.4rem"><a data-action="go" data-route="#/signin">Back to sign in</a></p></div>';
+  };
+}
+
+/* ================= PLAN VIEW ================= */
+function viewPlan(){
+  const cards = Object.keys(PLANS).map(key => {
+    const p = PLANS[key];
+    return '<div class="plan-card' + (p.best ? ' featured' : '') + '">' +
+      (p.best ? '<span class="best-tag">Best value</span>' : '') +
+      '<div class="plan-name">' + p.name + '</div>' +
+      '<div class="price">' + p.price + ' <span class="per">' + p.per + '</span></div>' +
+      (p.save ? '<span class="save">' + p.save + '</span>' : '') +
+      '<p class="per" style="margin:.5rem 0 1rem">' + p.note + ' Every plan includes everything:</p>' +
+      '<ul class="feature-list">' + PLAN_FEATURES.map(f => '<li>' + f + '</li>').join('') + '</ul>' +
+      '<button class="btn block' + (p.best ? ' gold' : '') + '" data-plan="' + key + '">' +
+        (plan === key ? 'Current plan — continue' : 'Choose ' + p.name) + '</button>' +
+    '</div>';
+  }).join('');
+  app.innerHTML =
+  '<div class="force-light"><div class="auth-wrap" style="max-width:640px">' +
+    '<img class="auth-logo" src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon">' +
+    '<h1 class="auth-title">Choose your plan</h1>' +
+    '<p class="auth-sub">Same full library on every plan — longer plans simply cost less per month.</p>' +
+    '<div class="plan-banner">Test version — no payment is taken</div>' +
+    '<div class="plan-cards">' + cards + '</div>' +
+    '<p class="small-print">Subscriptions renew automatically until cancelled. In this test version, ' +
+    'choosing a plan simply unlocks the preview — no card, no charge. 18+ only.</p>' +
+  '</div></div>';
+  app.querySelectorAll('[data-plan]').forEach(btn => {
+    btn.onclick = () => {
+      plan = btn.dataset.plan; save('plan', plan);
+      toast(PLANS[plan].name + ' plan selected — enjoy the test');
+      go('#/home');
+    };
+  });
+}
+
+/* ================= HOME ================= */
+function todayProgress(){
+  const key = todayKey();
+  let total = 0, done = 0;
+  plans.forEach(pl => {
+    const c = pl.checks[key] || {};
+    ['morning','afternoon','evening'].forEach(part => { total++; if(c[part]) done++; });
+  });
+  return {total: total, done: done, left: total - done};
+}
+function viewHome(){
+  const now = new Date();
+  const dateStr = now.toLocaleDateString(undefined, {weekday:'short', month:'short', day:'numeric'});
+  const hour = now.getHours();
+  const greetWord = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const firstName = profile && profile.name ? profile.name.trim().split(' ')[0] : '';
+  const prog = todayProgress();
+  const seed = dayIndex();
+  const rDay = remedies[seed % remedies.length];
+  const pDay = protocols[(seed * 7 + 3) % protocols.length];
+
+  let plannerCard = '';
+  if(plans.length){
+    const pct = prog.total ? Math.round(prog.done / prog.total * 100) : 0;
+    plannerCard =
+    '<div class="card planner-today" data-action="go" data-route="#/planner">' +
+      '<div class="grow"><strong class="serif" style="color:var(--green);font-size:1.15rem">Today in your planner</strong>' +
+      '<div class="muted small">' + (prog.left === 0
+        ? 'All steps done for today. Well done.'
+        : prog.done + ' of ' + prog.total + ' steps done — ' + prog.left + ' to go today.') + '</div>' +
+      '<div class="progress"><i style="width:' + pct + '%"></i></div></div>' +
+      '<span class="chev" style="color:var(--muted)">' + ICONS.chev + '</span></div>';
+  }
+
+  // For you, from sign-up interests
+  let forYou = '';
+  const interests = (profile && profile.interests) || [];
+  if(interests.length){
+    const cats = [];
+    interests.forEach(i => (INTEREST_CATS[i] || []).forEach(c => { if(cats.indexOf(c) === -1) cats.push(c); }));
+    const picks = [];
+    remedies.forEach(r => { if(cats.indexOf(r.category) !== -1) picks.push({item:r, kind:'remedies', label:'Remedy'}); });
+    protocols.forEach(p => { if(cats.indexOf(p.category) !== -1) picks.push({item:p, kind:'protocols', label:'Protocol'}); });
+    // deterministic shuffle by day so it feels fresh but stable within a day
+    picks.sort((a, b) => ((a.item.id * 31 + seed) % 97) - ((b.item.id * 31 + seed) % 97));
+    const top = picks.slice(0, 8);
+    if(top.length){
+      forYou = '<h2 class="section-title">For you</h2><div class="foryou-scroll">' +
+        top.map(x => '<button class="foryou-card" style="' + heroGradient(x.item.category) +
+          '" data-action="open" data-kind="' + x.kind + '" data-id="' + x.item.id + '">' +
+          '<span class="kicker">' + x.label + ' · ' + esc(x.item.category) + '</span>' +
+          '<h3>' + esc(x.item.title) + '</h3></button>').join('') + '</div>';
+    }
+  }
+
+  const collections = COLLECTIONS.map((col, i) => {
+    const items = collectionItems(col);
+    const n = items.remedies.length + items.protocols.length;
+    return '<button class="collection" style="background:linear-gradient(150deg,' + col.color + ', #1d4030 140%)" ' +
+      'data-action="go" data-route="#/collection/' + encodeURIComponent(col.name) + '">' +
+      '<h3>' + esc(col.name) + '</h3><span class="count">' + n + ' remedies &amp; protocols</span></button>';
+  }).join('');
+
+  app.innerHTML =
+  '<div class="wrap">' +
+    '<div class="topbar">' +
+      '<div class="date">' + esc(dateStr) + '</div>' +
+      '<div class="brand"><img src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon"></div>' +
+      '<div class="profile-slot"><button class="avatar" data-action="go" data-route="#/profile" aria-label="Your profile">' +
+        avatarHtml() + '</button></div>' +
+    '</div>' +
+    '<h1 class="greeting">' + greetWord + (firstName ? ', ' + esc(firstName) : '') + '</h1>' +
+    '<div class="hero-line">From the shelf, to your day.</div>' +
+    plannerCard +
+    '<div class="stat-tiles">' +
+      '<button class="stat-tile" data-action="go" data-route="#/remedies"><div class="num">150</div><div class="lbl">Remedies</div></button>' +
+      '<button class="stat-tile" data-action="go" data-route="#/protocols"><div class="num">150</div><div class="lbl">Protocols</div></button>' +
+      '<button class="stat-tile" data-action="go" data-route="#/kitchen"><div class="num">600</div><div class="lbl">Healing Kitchen</div></button>' +
+    '</div>' +
+    '<h2 class="section-title">Today on the shelf</h2>' +
+    '<div class="ofday">' +
+      '<button class="ofday-card" style="' + heroGradient(rDay.category) + '" data-action="open" data-kind="remedies" data-id="' + rDay.id + '">' +
+        '<span class="kicker">Remedy of the day</span><h3>' + esc(rDay.title) + '</h3>' +
+        '<p>' + esc(cap(supportLine(rDay.support))) + '</p></button>' +
+      '<button class="ofday-card" style="' + heroGradient(pDay.category) + '" data-action="open" data-kind="protocols" data-id="' + pDay.id + '">' +
+        '<span class="kicker">Protocol of the day</span><h3>' + esc(pDay.title) + '</h3>' +
+        '<p>' + esc(cap(supportLine(pDay.support))) + '</p></button>' +
+    '</div>' +
+    forYou +
+    '<h2 class="section-title">Seasonal Collections</h2>' +
+    '<div class="collections">' + collections + '</div>' +
+    '<h2 class="section-title">Explore</h2>' +
+    '<div class="big-buttons">' +
+      '<button class="big-btn" style="background:linear-gradient(140deg,#2c5a43,#1d4030)" data-action="go" data-route="#/remedies">' +
+        '<h3>Holistic Remedies</h3><p>150 teas, syrups, salves, soaks &amp; more, by shelf</p></button>' +
+      '<button class="big-btn" style="background:linear-gradient(140deg,#454a7a,#1d4030)" data-action="go" data-route="#/protocols">' +
+        '<h3>Holistic Protocols</h3><p>150 daily rhythms with weekly plans</p></button>' +
+      '<button class="big-btn" style="background:linear-gradient(140deg,#8a6d3b,#1d4030)" data-action="go" data-route="#/kitchen">' +
+        '<h3>The Healing Kitchen</h3><p>600 herbs, minerals &amp; pantry staples, A–Z</p></button>' +
+      '<button class="big-btn" style="background:linear-gradient(140deg,#96503a,#1d4030)" data-action="go" data-route="#/planner">' +
+        (prog.left > 0 ? '<span class="badge">' + prog.left + '</span>' : '') +
+        '<h3>Holistic Planner</h3><p>' + (plans.length
+          ? prog.left === 0 ? 'Today is complete — view your calendar' : prog.left + ' step' + (prog.left === 1 ? '' : 's') + ' left today'
+          : 'Turn a protocol into a daily checklist') + '</p></button>' +
+    '</div>' +
+    '<div class="card saved-row" data-action="go" data-route="#/favorites">' +
+      '<span><strong class="serif" style="color:var(--green);font-size:1.1rem">Saved for later</strong>' +
+      '<span class="muted small"> — ' + (favorites.remedies.length + favorites.protocols.length + favorites.glossary.length) + ' saved</span></span>' +
+      '<span style="color:#c0392b">' + ICONS.heart + '</span></div>' +
+    footerLinks() +
+  '</div>';
+}
+
+/* ================= LIBRARY LISTS ================= */
+const listState = {
+  remedies: {q:'', cat:'All'},
+  protocols: {q:'', cat:'All'},
+  kitchen: {q:''}
+};
+function categoriesOf(items){
+  const seen = [];
+  items.forEach(i => { if(seen.indexOf(i.category) === -1) seen.push(i.category); });
+  return seen.sort();
+}
+function searchBox(id, placeholder, value){
+  return '<div class="search-box">' + ICONS.search +
+    '<input type="text" id="' + id + '" placeholder="' + placeholder + '" value="' + esc(value) + '" autocomplete="off"></div>';
+}
+function matchesQuery(item, q){
+  if(!q) return true;
+  const hay = (item.title + ' ' + item.category + ' ' + item.support).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => hay.indexOf(w) !== -1);
+}
+function byTitle(a, b){ return a.title.localeCompare(b.title); }
+
+function viewRemedies(){
+  const st = listState.remedies;
+  const cats = ['All'].concat(categoriesOf(remedies));
+  app.innerHTML =
+  '<div class="wrap">' + backBar() +
+    '<h1 class="page-title">Holistic Remedies</h1>' +
+    '<p class="page-sub">150 remedies by shelf — teas, syrups, tinctures, salves, soaks, and more.</p>' +
+    searchBox('rem-search', 'Search remedies…', st.q) +
+    '<div class="chip-row" id="rem-shortcuts">' +
+      SHORTCUTS.map(s => '<button class="chip' + (st.cat === s[1] ? ' on' : '') + '" data-cat="' + esc(s[1]) + '">' + esc(s[0]) + '</button>').join('') +
+    '</div>' +
+    '<div class="chip-row" id="rem-cats">' +
+      cats.map(c => '<button class="chip' + (st.cat === c ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') +
+    '</div>' +
+    '<div id="rem-results"></div>' + disclaimer() +
+  '</div>';
+  const draw = () => {
+    const items = remedies.filter(r => (st.cat === 'All' || r.category === st.cat) && matchesQuery(r, st.q)).sort(byTitle);
+    document.getElementById('rem-results').innerHTML =
+      '<p class="muted small" style="margin:.2rem 0 .8rem">' + items.length + ' remed' + (items.length === 1 ? 'y' : 'ies') +
+      (st.cat !== 'All' ? ' · ' + esc(st.cat) : '') + '</p>' +
+      (items.length ? '<div class="list">' + items.map(r => listCard(r, 'remedies')).join('') + '</div>'
+        : '<div class="empty"><h3>Nothing on this shelf</h3><p>Try a different search or category.</p></div>');
+  };
+  draw();
+  document.getElementById('rem-search').addEventListener('input', e => { st.q = e.target.value; draw(); });
+  app.querySelectorAll('#rem-shortcuts .chip, #rem-cats .chip').forEach(chip => {
+    chip.onclick = () => { st.cat = chip.dataset.cat; preserveScroll = true; render(); };
+  });
+}
+
+function viewProtocols(){
+  const st = listState.protocols;
+  const cats = ['All'].concat(categoriesOf(protocols));
+  app.innerHTML =
+  '<div class="wrap">' + backBar() +
+    '<h1 class="page-title">Holistic Protocols</h1>' +
+    '<p class="page-sub">150 daily rhythms — each with an impact pyramid and a weekly plan.</p>' +
+    searchBox('pro-search', 'Search protocols…', st.q) +
+    '<div class="chip-row" id="pro-cats">' +
+      cats.map(c => '<button class="chip' + (st.cat === c ? ' on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') +
+    '</div>' +
+    '<div id="pro-results"></div>' + disclaimer() +
+  '</div>';
+  const draw = () => {
+    const items = protocols.filter(p => (st.cat === 'All' || p.category === st.cat) && matchesQuery(p, st.q)).sort(byTitle);
+    document.getElementById('pro-results').innerHTML =
+      '<p class="muted small" style="margin:.2rem 0 .8rem">' + items.length + ' protocol' + (items.length === 1 ? '' : 's') +
+      (st.cat !== 'All' ? ' · ' + esc(st.cat) : '') + '</p>' +
+      (items.length ? '<div class="list">' + items.map(p => listCard(p, 'protocols')).join('') + '</div>'
+        : '<div class="empty"><h3>No protocol found</h3><p>Try a different search or category.</p></div>');
+  };
+  draw();
+  document.getElementById('pro-search').addEventListener('input', e => { st.q = e.target.value; draw(); });
+  app.querySelectorAll('#pro-cats .chip').forEach(chip => {
+    chip.onclick = () => { st.cat = chip.dataset.cat; preserveScroll = true; render(); };
+  });
+}
+
+const glossarySorted = glossary.slice().sort((a, b) => a.name.localeCompare(b.name));
+function viewKitchen(){
+  const st = listState.kitchen;
+  app.innerHTML =
+  '<div class="wrap">' + backBar() +
+    '<h1 class="page-title">The Healing Kitchen</h1>' +
+    '<p class="page-sub">600 herbs, minerals, and pantry staples — what each is good for, and what it can be added to.</p>' +
+    searchBox('kit-search', 'Search the Healing Kitchen…', st.q) +
+    '<div id="kit-results"></div>' + disclaimer() +
+  '</div>';
+  const draw = () => {
+    const q = st.q.trim().toLowerCase();
+    const items = glossarySorted.filter(g => {
+      if(!q) return true;
+      const hay = (g.name + ' ' + g.rows.map(r => r[1]).join(' ')).toLowerCase();
+      return q.split(/\s+/).every(w => hay.indexOf(w) !== -1);
+    });
+    let html = '<p class="muted small" style="margin:.2rem 0 .4rem">' + items.length + ' entries · A–Z</p>';
+    if(!items.length){
+      html += '<div class="empty"><h3>Not in the kitchen</h3><p>Try a different search.</p></div>';
+    } else {
+      let letter = '';
+      items.forEach(g => {
+        const L = g.name.charAt(0).toUpperCase();
+        if(L !== letter){ letter = L; html += '<div class="letter-head">' + esc(L) + '</div><div class="list">'; }
+        html += glossaryCard(g);
+        const next = items[items.indexOf(g) + 1];
+        if(!next || next.name.charAt(0).toUpperCase() !== letter) html += '</div>';
+      });
+    }
+    document.getElementById('kit-results').innerHTML = html;
+  };
+  draw();
+  document.getElementById('kit-search').addEventListener('input', e => { st.q = e.target.value; draw(); });
+}
+
+function viewCollection(name){
+  const col = COLLECTIONS.filter(c => c.name === name)[0];
+  if(!col){ go('#/home'); return; }
+  const items = collectionItems(col);
+  app.innerHTML =
+  '<div class="wrap">' + backBar() +
+    '<div class="detail-hero" style="background:linear-gradient(140deg,' + col.color + ', #1d4030 140%)">' +
+      '<span class="cat">Seasonal Collection</span><h1>' + esc(col.name) + '</h1>' +
+      '<p class="support">' + (items.remedies.length + items.protocols.length) + ' remedies &amp; protocols gathered for the season.</p></div>' +
+    '<h2 class="section-title">Remedies</h2>' +
+    '<div class="list">' + items.remedies.slice().sort(byTitle).map(r => listCard(r, 'remedies')).join('') + '</div>' +
+    '<h2 class="section-title">Protocols</h2>' +
+    '<div class="list">' + items.protocols.slice().sort(byTitle).map(p => listCard(p, 'protocols')).join('') + '</div>' +
+    disclaimer() +
+  '</div>';
+}
+
+/* ================= DETAIL PAGES ================= */
+function viewRemedy(id){
+  const r = remedyById[id];
+  if(!r){ go('#/remedies'); return; }
+  app.innerHTML =
+  '<div class="wrap">' + backBar(heartBtn('remedies', r.id)) +
+    '<div class="detail-hero" style="' + heroGradient(r.category) + '">' +
+      '<span class="cat">' + esc(r.category) + '</span><h1>' + esc(r.title) + '</h1>' +
+      '<p class="support">' + esc(cap(supportLine(r.support))) + '</p></div>' +
+    (r.ingredients.length
+      ? '<section class="detail-sec"><h2>Ingredients</h2><ul class="ing-list">' +
+        r.ingredients.map(i => '<li>' + rich(cap(i)) + '</li>').join('') + '</ul></section>' : '') +
+    '<section class="detail-sec"><h2>How to make it</h2><ol class="step-list">' +
+      r.steps.map(s => '<li>' + rich(s) + '</li>').join('') + '</ol></section>' +
+    '<section class="detail-sec"><h2>How &amp; when to use</h2><p>' + rich(r.use) + '</p>' +
+      '<h2 style="margin-top:1.2rem">Storage</h2><p>' + rich(r.storage) + '</p></section>' +
+    '<section class="safety-box"><h2>' + ICONS.shield + 'Safety</h2><p>' + rich(r.safety) + '</p></section>' +
+    '<div class="detail-actions"><button class="btn ghost" id="rem-save">' +
+      (isFav('remedies', r.id) ? 'Saved for later ✓' : 'Save for later') + '</button></div>' +
+    disclaimer() +
+  '</div>';
+  document.getElementById('rem-save').onclick = e => {
+    toggleFav('remedies', r.id);
+    e.target.textContent = isFav('remedies', r.id) ? 'Saved for later ✓' : 'Save for later';
+    const hb = app.querySelector('.heart-btn');
+    if(hb) hb.classList.toggle('on', isFav('remedies', r.id));
+  };
+}
+
+function inPlanner(pid){ return plans.some(pl => pl.pid === pid); }
+function addToPlanner(pid){
+  if(inPlanner(pid)){ toast('Already in your planner'); return; }
+  plans.push({pid: pid, started: todayKey(), checks: {}});
+  save('plans', plans);
+  toast('Added to your planner');
+}
+function viewProtocol(id){
+  const p = protocolById[id];
+  if(!p){ go('#/protocols'); return; }
+  const todayName = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
+  const pyrVisual = p.pyramid.slice().reverse().map(l =>
+    '<div class="pyr-level pyr-' + l.level + '">' +
+      (l.level === 1 ? '<span class="start-badge">Start here</span>' : '') +
+      '<div class="pl-label">' + esc(l.label) + '</div>' +
+      '<div class="pl-sub">Level ' + l.level + (l.level === 1 ? ' · highest impact' : l.level === 4 ? ' · top' : '') + '</div>' +
+    '</div>').join('');
+  const pyrTexts = p.pyramid.map(l =>
+    '<div class="pyr-text"><h3><span>Level ' + l.level + '</span>' + esc(l.label) + '</h3>' +
+    '<p>' + rich(l.text) + '</p></div>').join('');
+  const weeklyRows = p.weekly.map(w =>
+    '<tr' + (w.day === todayName ? ' class="today"' : '') + '><td class="day">' + w.day +
+    (w.day === todayName ? '<span class="today-tag">Today</span>' : '') + '</td><td>' + rich(w.focus) + '</td></tr>').join('');
+  app.innerHTML =
+  '<div class="wrap">' + backBar(heartBtn('protocols', p.id)) +
+    '<div class="detail-hero" style="' + heroGradient(p.category) + '">' +
+      '<span class="cat">' + esc(p.category) + '</span><h1>' + esc(p.title) + '</h1>' +
+      '<p class="support">' + esc(cap(supportLine(p.support))) + '</p></div>' +
+    '<div class="support-note"><p>' + rich('Traditionally used to support: ' + p.supportNote) + '</p></div>' +
+    '<section class="detail-sec"><h2>Impact Pyramid</h2>' +
+      '<p class="muted small" style="margin-bottom:1rem">Start at the base — the bottom level has the highest impact. ' +
+      'Herbs and teas sit at the top: they support the foundation, they do not replace it.</p>' +
+      '<div class="pyramid">' + pyrVisual + '</div>' +
+      '<div class="pyr-texts">' + pyrTexts + '</div></section>' +
+    '<section class="detail-sec"><h2>Morning – Afternoon – Evening</h2><div class="rhythm">' +
+      ['morning','afternoon','evening'].map(part =>
+        '<div class="rhythm-card"><h3>' + cap(part) + '</h3><p>' + rich(p.rhythm[part]) + '</p></div>').join('') +
+    '</div></section>' +
+    '<section class="detail-sec"><h2>Weekly Plan</h2><table class="weekly">' + weeklyRows + '</table></section>' +
+    '<section class="detail-sec"><h2>What to avoid</h2><p>' + rich(p.avoid) + '</p></section>' +
+    '<section class="seek-box"><h2>When to stop and seek care</h2><p>' + rich(p.seekCare) + '</p></section>' +
+    '<div class="detail-actions">' +
+      (inPlanner(p.id)
+        ? '<button class="btn" data-action="go" data-route="#/planner">In your planner — view</button>'
+        : '<button class="btn" id="pro-add">Add to Planner</button>') +
+      '<button class="btn ghost" id="pro-save">' + (isFav('protocols', p.id) ? 'Saved for later ✓' : 'Save for later') + '</button>' +
+    '</div>' + disclaimer() +
+  '</div>';
+  const addBtn = document.getElementById('pro-add');
+  if(addBtn) addBtn.onclick = () => { addToPlanner(p.id); preserveScroll = true; render(); };
+  document.getElementById('pro-save').onclick = e => {
+    toggleFav('protocols', p.id);
+    e.target.textContent = isFav('protocols', p.id) ? 'Saved for later ✓' : 'Save for later';
+    const hb = app.querySelector('.heart-btn');
+    if(hb) hb.classList.toggle('on', isFav('protocols', p.id));
+  };
+}
+
+function viewGlossary(id){
+  const g = glossaryById[id];
+  if(!g){ go('#/kitchen'); return; }
+  const sections = g.rows.map(row => {
+    const isWatch = row[0].toLowerCase() === 'watch out';
+    if(isWatch) return '<section class="safety-box"><h2>' + ICONS.shield + 'Watch out</h2><p>' + rich(row[1]) + '</p></section>';
+    return '<section class="detail-sec"><h2>' + esc(row[0]) + '</h2><p>' + rich(row[1]) + '</p></section>';
+  }).join('');
+  app.innerHTML =
+  '<div class="wrap">' + backBar(heartBtn('glossary', g.id)) +
+    '<div class="detail-hero" style="background:linear-gradient(135deg,#8a6d3b,#1d4030 135%)">' +
+      '<span class="cat">The Healing Kitchen</span><h1>' + esc(g.name) + '</h1></div>' +
+    sections +
+    '<div class="detail-actions"><button class="btn ghost" id="glo-save">' +
+      (isFav('glossary', g.id) ? 'Saved for later ✓' : 'Save for later') + '</button></div>' +
+    disclaimer() +
+  '</div>';
+  document.getElementById('glo-save').onclick = e => {
+    toggleFav('glossary', g.id);
+    e.target.textContent = isFav('glossary', g.id) ? 'Saved for later ✓' : 'Save for later';
+    const hb = app.querySelector('.heart-btn');
+    if(hb) hb.classList.toggle('on', isFav('glossary', g.id));
+  };
+}
+
+/* ================= PLANNER ================= */
+let calCursor = null; // {y, m}
+function dayStatus(dateKey){
+  // aggregate across active plans: 'done' | 'some' | ''
+  if(!plans.length) return '';
+  let total = 0, done = 0;
+  plans.forEach(pl => {
+    if(dateKey < pl.started) return;
+    const c = pl.checks[dateKey] || {};
+    ['morning','afternoon','evening'].forEach(part => { total++; if(c[part]) done++; });
+  });
+  if(!total || done === 0) return '';
+  return done === total ? 'done' : 'some';
+}
+function viewPlanner(){
+  const now = new Date();
+  if(!calCursor) calCursor = {y: now.getFullYear(), m: now.getMonth()};
+  const key = todayKey();
+  const prog = todayProgress();
+  const pct = prog.total ? Math.round(prog.done / prog.total * 100) : 0;
+
+  let todayHtml = '';
+  if(!plans.length){
+    todayHtml = '<div class="empty card"><h3>Your planner is empty</h3>' +
+      '<p>Pick a protocol and add it to your planner — it becomes a simple morning, afternoon, and evening checklist.</p>' +
+      '<p style="margin-top:1.2rem"><button class="btn" data-action="go" data-route="#/protocols">Browse protocols</button></p></div>';
+  } else {
+    todayHtml =
+    '<section class="detail-sec"><h2>Today\'s checklist</h2>' +
+      '<p class="muted small">' + prog.done + ' of ' + prog.total + ' steps done' +
+      (prog.left === 0 ? ' — today is complete.' : '. Check-offs reset each morning.') + '</p>' +
+      '<div class="progress" style="margin:.7rem 0 1rem"><i style="width:' + pct + '%"></i></div>' +
+      plans.map((pl, idx) => {
+        const p = protocolById[pl.pid];
+        if(!p) return '';
+        const c = pl.checks[key] || {};
+        return '<h3 class="serif" style="color:var(--green);margin:1.1rem 0 .3rem;cursor:pointer" ' +
+          'data-action="open" data-kind="protocols" data-id="' + p.id + '">' + esc(p.title) + '</h3>' +
+          ['morning','afternoon','evening'].map(part =>
+            '<div class="check-row' + (c[part] ? ' done' : '') + '" data-check="' + idx + ':' + part + '">' +
+              '<span class="check-box">' + (c[part] ? ICONS.check : '') + '</span>' +
+              '<span><span class="when">' + cap(part) + '</span><br><span class="what">' + rich(p.rhythm[part]) + '</span></span>' +
+            '</div>').join('');
+      }).join('') +
+    '</section>';
+  }
+
+  // calendar
+  const first = new Date(calCursor.y, calCursor.m, 1);
+  const startDow = first.getDay();
+  const daysInMonth = new Date(calCursor.y, calCursor.m + 1, 0).getDate();
+  const monthName = first.toLocaleDateString(undefined, {month:'long', year:'numeric'});
+  let cells = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => '<div class="dow">' + d + '</div>').join('');
+  for(let i = 0; i < startDow; i++) cells += '<div class="cal-day dim"></div>';
+  for(let d = 1; d <= daysInMonth; d++){
+    const dk = todayKey(new Date(calCursor.y, calCursor.m, d));
+    const st = dayStatus(dk);
+    cells += '<div class="cal-day' + (dk === key ? ' today' : '') + '"><span>' + d + '</span>' +
+      (st === 'done' ? '<span class="mark">✓</span>' : st === 'some' ? '<span class="dot"></span>' : '<span class="mark">&nbsp;</span>') +
+      '</div>';
+  }
+  const calendar =
+    '<section class="detail-sec"><div class="cal-head">' +
+      '<button class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>' +
+      '<h3>' + esc(monthName) + '</h3>' +
+      '<button class="cal-nav" id="cal-next" aria-label="Next month">›</button></div>' +
+      '<div class="cal-grid">' + cells + '</div>' +
+      '<div class="legend"><span><span style="color:#2c7a4b;font-weight:800">✓</span> all steps done</span>' +
+      '<span><span class="dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold-bright)"></span> some steps done</span></div>' +
+    '</section>';
+
+  const activeList = plans.length
+    ? '<h2 class="section-title">Active plans</h2><div class="list">' + plans.map((pl, idx) => {
+        const p = protocolById[pl.pid];
+        if(!p) return '';
+        const since = new Date(pl.started + 'T12:00:00').toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'});
+        return '<div class="list-card" style="cursor:default"><span class="bar" style="background:' + catColor(p.category) + '"></span>' +
+          '<span style="flex:1;min-width:0;cursor:pointer" data-action="open" data-kind="protocols" data-id="' + p.id + '">' +
+          '<span class="cat">' + esc(p.category) + '</span><h3>' + esc(p.title) + '</h3>' +
+          '<p>Started ' + esc(since) + '</p></span>' +
+          '<button class="icon-btn" data-remove-plan="' + idx + '" aria-label="Remove plan">' + ICONS.trash + '</button></div>';
+      }).join('') + '</div>'
+    : '';
+
+  app.innerHTML =
+  '<div class="wrap">' + backBar() +
+    '<h1 class="page-title">Holistic Planner</h1>' +
+    '<p class="page-sub">Your protocols, turned into a daily rhythm.</p>' +
+    todayHtml + calendar + activeList + disclaimer() +
+  '</div>';
+
+  app.querySelectorAll('[data-check]').forEach(row => {
+    row.onclick = () => {
+      const parts = row.dataset.check.split(':');
+      const pl = plans[+parts[0]], part = parts[1];
+      if(!pl.checks[key]) pl.checks[key] = {};
+      pl.checks[key][part] = !pl.checks[key][part];
+      save('plans', plans);
+      preserveScroll = true; render();
+    };
+  });
+  app.querySelectorAll('[data-remove-plan]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.removePlan;
+      const p = protocolById[plans[idx].pid];
+      confirmModal('Are you sure?',
+        'Remove "' + (p ? p.title : 'this plan') + '" from your planner? Your check-off history for it will be cleared.',
+        'Remove plan', () => {
+          plans.splice(idx, 1); save('plans', plans);
+          toast('Plan removed'); preserveScroll = true; render();
+        }, true);
+    };
+  });
+  document.getElementById('cal-prev').onclick = () => {
+    calCursor.m--; if(calCursor.m < 0){ calCursor.m = 11; calCursor.y--; }
+    preserveScroll = true; render();
+  };
+  document.getElementById('cal-next').onclick = () => {
+    calCursor.m++; if(calCursor.m > 11){ calCursor.m = 0; calCursor.y++; }
+    preserveScroll = true; render();
+  };
+}
+
+/* ================= FAVORITES ================= */
+function viewFavorites(){
+  const rem = favorites.remedies.map(id => remedyById[id]).filter(Boolean);
+  const pro = favorites.protocols.map(id => protocolById[id]).filter(Boolean);
+  const glo = favorites.glossary.map(id => glossaryById[id]).filter(Boolean);
+  const total = rem.length + pro.length + glo.length;
+  function favRow(cardHtml, kind, id, extra){
+    return '<div style="display:flex;gap:.5rem;align-items:stretch"><div style="flex:1;min-width:0">' + cardHtml + '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:.4rem;justify-content:center">' + (extra || '') +
+      '<button class="icon-btn" data-unfav="' + kind + ':' + id + '" aria-label="Remove from saved">' + ICONS.trash + '</button></div></div>';
+  }
+  let html = '<div class="wrap">' + backBar() +
+    '<h1 class="page-title">Saved for Later</h1>' +
+    '<p class="page-sub">Everything you have hearted, in one place.</p>';
+  if(!total){
+    html += '<div class="empty card"><h3>Nothing saved yet</h3>' +
+      '<p>Tap the heart on any remedy, protocol, or Healing Kitchen entry to keep it here.</p>' +
+      '<p style="margin-top:1.2rem"><button class="btn" data-action="go" data-route="#/remedies">Browse remedies</button></p></div>';
+  }
+  if(rem.length) html += '<h2 class="section-title">Remedies</h2><div class="list">' +
+    rem.map(r => favRow(listCard(r, 'remedies'), 'remedies', r.id)).join('') + '</div>';
+  if(pro.length) html += '<h2 class="section-title">Protocols</h2><div class="list">' +
+    pro.map(p => favRow(listCard(p, 'protocols'), 'protocols', p.id,
+      inPlanner(p.id)
+        ? '<button class="btn small-btn ghost" data-action="go" data-route="#/planner">In planner</button>'
+        : '<button class="btn small-btn" data-add-plan="' + p.id + '">Add to Planner</button>')).join('') + '</div>';
+  if(glo.length) html += '<h2 class="section-title">Healing Kitchen</h2><div class="list">' +
+    glo.map(g => favRow(glossaryCard(g), 'glossary', g.id)).join('') + '</div>';
+  html += disclaimer() + '</div>';
+  app.innerHTML = html;
+  app.querySelectorAll('[data-unfav]').forEach(btn => {
+    btn.onclick = () => {
+      const parts = btn.dataset.unfav.split(':');
+      confirmModal('Are you sure?', 'Remove this from your saved items?', 'Remove', () => {
+        toggleFav(parts[0], +parts[1]);
+        preserveScroll = true; render();
+      }, true);
+    };
+  });
+  app.querySelectorAll('[data-add-plan]').forEach(btn => {
+    btn.onclick = () => { addToPlanner(+btn.dataset.addPlan); preserveScroll = true; render(); };
+  });
+}
+
+/* ================= PROFILE ================= */
+function viewProfile(){
+  const p = profile || {};
+  const rows = [
+    ['Name', p.name], ['Email', p.email || (account ? account.email : '')],
+    ['Age', p.age], ['Height', p.height], ['Weight', p.weight],
+    ['City', p.city], ['ZIP code', p.zip], ['Region', p.region],
+    ['Goals', p.goals],
+    ['Interests', (p.interests || []).join(', ')],
+    ['Here for', (p.purposes || []).join(', ')]
+  ].filter(r => r[1]);
+  app.innerHTML =
+  '<div class="wrap">' + backBar() +
+    '<div class="profile-head">' +
+      '<div class="profile-photo-wrap"><div class="profile-photo">' + avatarHtml() + '</div>' +
+      '<button class="photo-plus" id="pf-photo-btn" aria-label="Change profile photo">+</button></div>' +
+      '<input type="file" id="pf-photo" accept="image/*" hidden>' +
+      '<h1>' + esc(p.name || (guest ? 'Guest' : 'Your profile')) + '</h1>' +
+      '<p class="muted">' + esc(p.email || (account ? account.email : 'Exploring as a guest')) + '</p>' +
+    '</div>' +
+    '<section class="detail-sec"><h2>Your details</h2>' +
+      (rows.length
+        ? rows.map(r => '<div class="field-row"><span class="k">' + r[0] + '</span><span class="v">' + esc(r[1]) + '</span></div>').join('')
+        : '<p class="muted">No details yet — tap Edit to add yours.</p>') +
+      '<button class="btn block" id="pf-edit" style="margin-top:1.2rem">Edit profile</button>' +
+    '</section>' +
+    '<section class="detail-sec"><h2>Saved for later</h2>' +
+      '<p class="muted">' + (favorites.remedies.length + favorites.protocols.length + favorites.glossary.length) +
+      ' item(s) saved.</p>' +
+      '<button class="btn ghost block" data-action="go" data-route="#/favorites" style="margin-top:.8rem">View saved items</button>' +
+    '</section>' +
+    '<section class="detail-sec"><h2>Account &amp; subscription</h2>' +
+      (account
+        ? '<div class="field-row"><span class="k">Account</span><span class="v">' + esc(account.email) + '</span></div>' +
+          '<div class="field-row"><span class="k">Plan</span><span class="v">' +
+            (plan ? PLANS[plan].name + ' — ' + PLANS[plan].price : 'None chosen') + ' (test version)</span></div>' +
+          '<button class="btn ghost block" data-action="go" data-route="#/plan" style="margin-top:1rem">Change plan</button>' +
+          '<button class="btn block" id="pf-signout" style="margin-top:.7rem;background:var(--danger)">Sign out</button>'
+        : '<p class="muted">You are exploring as a guest. Create an account to choose a plan and keep your profile.</p>' +
+          '<button class="btn block" data-action="go" data-route="#/signup" style="margin-top:1rem">Create account</button>' +
+          '<button class="btn ghost block" data-action="go" data-route="#/signin" style="margin-top:.7rem">Sign in</button>') +
+    '</section>' +
+    footerLinks() +
+  '</div>';
+
+  const fileInput = document.getElementById('pf-photo');
+  document.getElementById('pf-photo-btn').onclick = () => fileInput.click();
+  fileInput.onchange = () => readPhoto(fileInput.files[0], url => {
+    const root = document.getElementById('modal-root');
+    root.innerHTML = '<div class="modal-back"><div class="modal center">' +
+      '<h3>Use this photo?</h3>' +
+      '<img src="' + url + '" alt="New profile photo" style="width:130px;height:130px;border-radius:50%;object-fit:cover;margin:1rem auto;display:block">' +
+      '<div class="modal-actions"><button class="btn ghost" id="ph-cancel">Cancel</button>' +
+      '<button class="btn" id="ph-ok">Use photo</button></div></div></div>';
+    document.getElementById('ph-cancel').onclick = closeModal;
+    document.getElementById('ph-ok').onclick = () => {
+      if(!profile) profile = {interests:[], purposes:[]};
+      profile.photo = url; save('profile', profile);
+      closeModal(); toast('Profile photo updated'); preserveScroll = true; render();
+    };
+  });
+
+  document.getElementById('pf-edit').onclick = () => {
+    const root = document.getElementById('modal-root');
+    root.innerHTML = '<div class="modal-back"><div class="modal" style="max-width:560px">' +
+      '<h3>Edit profile</h3>' + profileFieldsHtml(profile || {}, 'ed') +
+      '<div class="modal-actions"><button class="btn ghost" id="ed-cancel">Cancel</button>' +
+      '<button class="btn" id="ed-save">Save changes</button></div></div></div>';
+    document.getElementById('ed-cancel').onclick = closeModal;
+    document.getElementById('ed-save').onclick = () => {
+      const updated = readProfileFields('ed');
+      confirmModal('Are you sure?', 'Save these profile changes?', 'Save', () => {
+        profile = Object.assign({}, profile || {}, updated);
+        save('profile', profile);
+        toast('Profile updated'); preserveScroll = true; render();
+      });
+    };
+  };
+
+  const signOut = document.getElementById('pf-signout');
+  if(signOut) signOut.onclick = () => {
+    confirmModal('Are you sure?',
+      'Sign out of Shelf & Spoon on this device? Your saved items and planner stay on this device for when you return.',
+      'Sign out', () => {
+        account = null; save('account', null);
+        guest = false; save('guest', false);
+        toast('Signed out');
+        go('#/signin');
+      }, true);
+  };
+}
+
+/* ================= STATIC PAGES ================= */
+function staticPage(title, bodyHtml, showLogo){
+  app.innerHTML = '<div class="wrap">' + backBar() +
+    (showLogo ? '<img class="about-logo" src="brand/shelf-and-spoon-logo-cleaned.png" alt="Shelf &amp; Spoon">' : '') +
+    '<h1 class="page-title center" style="margin-bottom:1.4rem">' + title + '</h1>' +
+    '<div class="static-body card" style="padding:1.8rem">' + bodyHtml + '</div>' +
+    footerLinks() + '</div>';
+}
+function viewAbout(){
+  staticPage('About Shelf &amp; Spoon',
+    '<p>Shelf &amp; Spoon is a holistic apothecary you can carry with you: 150 remedies, 150 protocols ' +
+    'with weekly plans, and a 600-item Healing Kitchen glossary of herbs, minerals, and pantry staples. ' +
+    'It was built for people who want traditional herbal knowledge in plain language — what something is ' +
+    'traditionally used to support, how to make it, how to use it, and what to watch out for.</p>' +
+    '<h2>Our roots</h2>' +
+    '<p>The library draws on four streams, in this order: <strong>African</strong> herbal traditions, ' +
+    '<strong>Chinese</strong> herbal practice, <strong>Indian</strong> Ayurvedic tradition, and an ' +
+    '<strong>alkaline, mineral-focused framework</strong> for food. These are established practices with ' +
+    'long histories, not passing trends — and every entry is written originally, in our own words.</p>' +
+    '<h2>How we research</h2>' +
+    '<p>Each remedy and protocol is written fresh from traditional herbal knowledge, then checked for ' +
+    'safety: pregnancy, children, medication interactions, and thyroid, kidney, liver, heart, diabetes, ' +
+    'and digestive cautions are called out on the page, not buried. Where the evidence is traditional ' +
+    'rather than clinical, we say so — you will see "traditionally used to support" throughout, and ' +
+    'nothing here is presented as a cure.</p>' +
+    '<h2>How to use Shelf &amp; Spoon</h2>' +
+    '<ul><li><strong>Remedies</strong> — browse by shelf or search a common issue, then follow the ' +
+    'ingredients, steps, and safety box.</li>' +
+    '<li><strong>Protocols</strong> — start at the base of the impact pyramid, follow the morning, ' +
+    'afternoon, and evening rhythm, and use the weekly plan.</li>' +
+    '<li><strong>The Healing Kitchen</strong> — look up any herb or mineral to see what it is good for ' +
+    'and what it can be added to.</li>' +
+    '<li><strong>Planner</strong> — add a protocol to turn it into a daily checklist with a calendar.</li>' +
+    '<li><strong>Save for later</strong> — tap the heart on anything you want to come back to.</li></ul>' +
+    '<p>Shelf &amp; Spoon is educational. It does not replace your clinician, your medication, or urgent ' +
+    'care — when a page says seek care, please do.</p>', true);
+}
+function viewPrivacy(){
+  staticPage('Privacy Policy',
+    '<p><em>Test version — effective for this preview build.</em></p>' +
+    '<h2>The short version</h2>' +
+    '<p>This test version of Shelf &amp; Spoon runs entirely in your browser. There is no server account, ' +
+    'no payment, and nothing you enter is sent to us or to anyone else.</p>' +
+    '<h2>What stays on your device</h2>' +
+    '<ul><li>Profile details you type (name, email, age, height, weight, city, ZIP, region, goals, ' +
+    'interests) and your profile photo, if you add one.</li>' +
+    '<li>Your saved favorites, planner check-offs, chosen plan, and sign-in details for this preview.</li></ul>' +
+    '<p>All of it is stored in your browser\'s local storage on this device only. Clearing your browser ' +
+    'data removes it.</p>' +
+    '<h2>What we do not collect</h2>' +
+    '<ul><li>No location or GPS data.</li><li>No contacts, messages, or photo library access beyond a ' +
+    'photo you choose yourself.</li><li>No health records.</li><li>No payment card details — no payment ' +
+    'is taken in this test version.</li><li>No advertising trackers, and nothing is sold or shared.</li></ul>' +
+    '<h2>Age</h2><p>Shelf &amp; Spoon is for adults 18 and over.</p>' +
+    '<h2>Health content</h2>' +
+    '<p>Content is educational only and is not medical advice. It does not diagnose, treat, cure, or ' +
+    'prevent any disease.</p>' +
+    '<h2>Changes</h2><p>When the full app launches, this policy will be replaced with the complete ' +
+    'version covering real accounts and subscriptions.</p>');
+}
+function viewEula(){
+  staticPage('End User License Agreement',
+    '<p><em>Test version — terms for this preview build.</em></p>' +
+    '<h2>License</h2>' +
+    '<p>You may use this test version of Shelf &amp; Spoon for your own personal, non-commercial ' +
+    'evaluation. The content — remedies, protocols, glossary entries, text, and artwork — remains the ' +
+    'property of Shelf &amp; Spoon and may not be copied, republished, or sold.</p>' +
+    '<h2>Health content</h2>' +
+    '<p>All content is educational only and is not medical advice. Nothing in Shelf &amp; Spoon ' +
+    'diagnoses, treats, cures, or prevents any disease, and nothing replaces care from a qualified ' +
+    'clinician or prescribed treatment. Always check with a clinician before starting any remedy or ' +
+    'protocol, especially if pregnant, nursing, under 18, on medication, or managing a health condition.</p>' +
+    '<h2>Test version</h2>' +
+    '<p>This preview is provided "as is," without warranty of any kind. Accounts, plans, and data exist ' +
+    'only in your browser and may be cleared at any time. No payment is taken in this version; plan ' +
+    'prices shown are previews of the planned subscription tiers.</p>' +
+    '<h2>Age</h2><p>You must be 18 or older to use Shelf &amp; Spoon.</p>' +
+    '<h2>Governing law</h2><p>These terms are governed by the laws of the State of Nevada.</p>');
+}
+
+/* ================= INIT ================= */
+render();
+setTimeout(() => {
+  const splash = document.getElementById('splash');
+  splash.classList.add('gone');
+  setTimeout(() => splash.remove(), 800);
+}, 1900);
+</script>
 </body>
 </html>
